@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Varejo 2025 — Crescimento Total, Estagnação Real</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{--accent:#cbf902;--danger:#ff845d;--soft:#d7dbd1;--muted:#a4aa9c;--text:#f4f5ef;--s:rgba(255,255,255,.04);--s2:rgba(255,255,255,.025);--line:rgba(255,255,255,.1);--r:30px}
+    *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+    body{font-family:Inter,sans-serif;color:var(--text);background:radial-gradient(circle at 85% 12%,rgba(203,249,2,.10),transparent 18%),radial-gradient(circle at 15% 0%,rgba(203,249,2,.07),transparent 22%),linear-gradient(180deg,#070907,#0a0d0a 45%,#090b09);overflow-x:hidden}
+    body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(180deg,rgba(0,0,0,.35),transparent 92%);opacity:.18}
+    a{color:inherit;text-decoration:none}
+    .shell{width:min(calc(100% - 20px),1440px);margin:10px auto;border-radius:36px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(255,255,255,.01));box-shadow:0 30px 120px rgba(0,0,0,.45);backdrop-filter:blur(14px)}
+    .topbar{position:sticky;top:0;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 30px;background:rgba(7,9,7,.78);border-bottom:1px solid rgba(255,255,255,.06);backdrop-filter:blur(18px)}
+    .brand{display:flex;align-items:center;gap:14px;text-transform:uppercase;letter-spacing:.07em;font-size:12px;font-weight:800}
+    .brand-mark{width:44px;height:44px;border-radius:12px;background:var(--accent);color:#090c07;display:grid;place-items:center;font-size:18px;font-weight:900;box-shadow:0 12px 30px rgba(203,249,2,.22)}
+    .brand span:last-child{color:var(--muted);font-size:11px}
+    .nav{display:flex;flex-wrap:wrap;gap:18px;color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+    .nav a:hover{color:var(--text)}
+    .hero{min-height:100vh;padding:34px 30px 40px;position:relative;display:flex;flex-direction:column;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.06)}
+    .hero::after{content:"";position:absolute;right:-10%;top:10%;width:54vw;height:54vw;border-radius:50%;background:radial-gradient(circle,rgba(203,249,2,.12) 0%,rgba(203,249,2,.045) 34%,transparent 68%);filter:blur(18px);pointer-events:none}
+    .hero-top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;position:relative;z-index:2}
+    .chip{display:inline-flex;align-items:center;gap:10px;padding:10px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.03);color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.08em;font-weight:800}
+    .hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:end;margin-top:auto}
+    .kicker{font-size:12px;text-transform:uppercase;letter-spacing:.11em;color:var(--muted);font-weight:800;margin-bottom:18px}
+    h1{font-size:clamp(3.4rem,9vw,9rem);line-height:.86;letter-spacing:-.08em;text-transform:uppercase;font-weight:900;max-width:7ch}
+    .hero-copy p{margin-top:22px;max-width:58ch;color:var(--soft);font-size:clamp(1rem,1.8vw,1.2rem);line-height:1.8}
+    .hero-side{display:grid;gap:16px}
+    .card,.statement,.cbox,.metric,.q,.tc,.panel{background:linear-gradient(180deg,var(--s),var(--s2));border:1px solid rgba(255,255,255,.09);border-radius:var(--r);backdrop-filter:blur(12px)}
+    .card{min-height:220px;padding:22px;display:flex;flex-direction:column;justify-content:space-between}
+    .tag{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.09em;font-weight:800}
+    .bn{font-size:clamp(2.4rem,5vw,5rem);line-height:.9;letter-spacing:-.07em;font-weight:900;text-transform:uppercase}
+    .ac{color:var(--accent)}.dg{color:var(--danger)}.sf{color:#ebeee6}
+    .card p,.panel p,.statement p,.q p,.tc p,.cbox p{color:var(--soft);line-height:1.8}
+    .sec{padding:36px 30px 58px;border-bottom:1px solid rgba(255,255,255,.06)}
+    .sh{display:grid;grid-template-columns:.85fr 1.15fr;gap:22px;align-items:end;margin-bottom:28px}
+    .sid{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-weight:800;margin-bottom:10px}
+    h2{font-size:clamp(2rem,5vw,4.6rem);line-height:.9;letter-spacing:-.07em;text-transform:uppercase;font-weight:900;max-width:9ch}
+    .st{max-width:64ch;color:var(--soft);line-height:1.85}
+    .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .metric{min-height:200px;padding:22px;display:flex;flex-direction:column;justify-content:space-between}
+    .mv{font-size:clamp(2.5rem,4.5vw,4.8rem);line-height:.9;letter-spacing:-.07em;font-weight:900}
+    .two{display:grid;grid-template-columns:1.05fr .95fr;gap:16px}
+    .panel{padding:24px}
+    .bars{display:grid;gap:18px;margin-top:20px}
+    .bi{display:grid;gap:8px}
+    .bh{display:flex;justify-content:space-between;gap:14px;line-height:1.5;font-weight:700}
+    .bh span:first-child{color:#eef1e8}.bh span:last-child{color:var(--danger)}
+    .tr{height:12px;width:100%;border-radius:999px;background:rgba(255,255,255,.065);overflow:hidden}
+    .fi{height:100%;border-radius:999px;background:linear-gradient(90deg,#ff865f,#ffc7aa)}
+    .note{margin-top:20px;padding:18px 18px 18px 20px;border-left:3px solid var(--accent);border-radius:16px;background:rgba(255,255,255,.025);color:var(--soft);line-height:1.8}
+    .gg{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .gr{padding:22px;border-radius:24px;border:1px solid rgba(203,249,2,.14);background:linear-gradient(180deg,rgba(203,249,2,.09),rgba(255,255,255,.025))}
+    .gr:nth-child(2n){border-color:rgba(255,255,255,.09);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02))}
+    .gr .v{margin:10px 0 8px;font-size:3rem;line-height:.9;letter-spacing:-.07em;font-weight:900}
+    .gr p{color:var(--soft);line-height:1.75}
+    .tl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .tc{min-height:230px;padding:22px;display:flex;flex-direction:column;justify-content:space-between}
+    .tc .dt{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:800}
+    .tc .v{margin:12px 0 8px;font-size:3rem;line-height:.9;letter-spacing:-.07em;font-weight:900}
+    .statement{padding:30px;display:grid;grid-template-columns:.95fr 1.05fr;gap:24px;align-items:center}
+    .statement strong{display:block;max-width:11ch;font-size:clamp(1.8rem,4vw,3.9rem);line-height:.92;letter-spacing:-.06em;text-transform:uppercase;font-weight:900}
+    .qs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .q{min-height:240px;padding:24px}
+    .q strong{display:block;margin:14px 0 12px;font-size:1.55rem;line-height:1.08;letter-spacing:-.03em}
+    .cbox{padding:28px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+    .cbox h3{font-size:clamp(1.7rem,4vw,3.6rem);line-height:.92;letter-spacing:-.06em;text-transform:uppercase;font-weight:900;max-width:13ch}
+    .pill{display:inline-flex;align-items:center;padding:14px 18px;border-radius:999px;background:var(--accent);color:#090c07;font-size:12px;text-transform:uppercase;letter-spacing:.08em;font-weight:900;white-space:nowrap}
+    @media(max-width:1100px){.hero-grid,.sh,.metrics,.two,.gg,.tl,.statement,.qs{grid-template-columns:1fr}h1{max-width:8.5ch}h2{max-width:12ch}}
+    @media(max-width:760px){.shell{border-radius:24px}.topbar,.hero,.sec{padding-left:18px;padding-right:18px}.topbar{flex-direction:column;align-items:flex-start}.hero{min-height:auto;padding-top:26px}}
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">V</div>
+      <div><div>Varejo 2025</div><span>one page premium</span></div>
+    </div>
+    <nav class="nav">
+      <a href="#inicio">Início</a><a href="#macro">Macro</a><a href="#quedas">Quedas</a>
+      <a href="#altas">Altas</a><a href="#sinais">Sinais</a><a href="#estrategia">Estratégia</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="inicio">
+    <div class="hero-top">
+      <div class="chip">Análise estratégica · varejo brasileiro</div>
+      <div class="chip">IBGE · PMC 2025/2026</div>
+    </div>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="kicker">o paradoxo dos dados</div>
+        <h1>Crescimento total. Estagnação real.</h1>
+        <p>Esta página transforma os dados do varejo em uma leitura contínua e visual. O headline anual sugere avanço, mas a anatomia do resultado revela um mercado mais desigual, seletivo e sensível do que o número consolidado faz parecer.</p>
+      </div>
+      <div class="hero-side">
+        <article class="card"><div class="tag">headline do ano</div><div class="bn ac">+1,6%</div><p>O varejo total cresceu, mas isso não significa expansão homogênea entre canais e segmentos.</p></article>
+        <article class="card"><div class="tag">leitura principal</div><div class="bn sf">cresceu por fora. travou por dentro.</div><p>O dado agregado esconde uma composição desigual e um fechamento de ano marcado por perda de ritmo.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="macro">
+    <div class="sh"><div><div class="sid">camada 01</div><h2>O número macro não basta</h2></div><div class="st">O primeiro erro de leitura é tratar o acumulado anual como diagnóstico suficiente. Quando o total sobe, mas o ampliado praticamente para, o cenário deixa de ser de crescimento abrangente e passa a ser de concentração em poucos motores, com fragilidade em áreas críticas do consumo.</div></div>
+    <div class="metrics">
+      <article class="metric"><div class="tag">varejo total</div><div class="mv ac">+1,6%</div><p>O dado que domina a manchete e pode criar uma sensação artificial de normalidade ampla.</p></article>
+      <article class="metric"><div class="tag">varejo ampliado</div><div class="mv sf">+0,1%</div><p>Quase estável, reunindo os segmentos mais expostos a crédito, tíquete alto e perda de impulso.</p></article>
+      <article class="metric"><div class="tag">varejo restrito</div><div class="mv ac">+1,3%</div><p>Desempenho melhor, puxado por grupos com demanda mais recorrente e defensiva.</p></article>
+    </div>
+    <div class="note"><strong style="color:var(--text)">Ponto cego estratégico.</strong> Se o seu negócio depende de financiamento, ciclos longos de compra ou orçamento mais pressionado das famílias, o número cheio do varejo pode não traduzir a sua realidade operacional.</div>
+  </section>
+
+  <section class="sec" id="quedas">
+    <div class="sh"><div><div class="sid">camada 02</div><h2>Onde o mercado encolheu</h2></div><div class="st">Os setores em queda mostram com clareza onde a pressão foi maior. Neles aparecem sinais de esgotamento de ciclo, mais sensibilidade ao custo do dinheiro e resposta mais fraca à sazonalidade do fim do ano.</div></div>
+    <div class="two">
+      <article class="panel"><div class="tag">setores no vermelho</div><div class="bars">
+        <div class="bi"><div class="bh"><span>Veículos, motos, partes e peças</span><span>-2,9%</span></div><div class="tr"><div class="fi" style="width:78%"></div></div></div>
+        <div class="bi"><div class="bh"><span>Atacado especializado em alimentos, bebidas e fumo</span><span>-2,3%</span></div><div class="tr"><div class="fi" style="width:62%"></div></div></div>
+        <div class="bi"><div class="bh"><span>Livros, jornais e papelaria</span><span>-0,9%</span></div><div class="tr"><div class="fi" style="width:26%"></div></div></div>
+        <div class="bi"><div class="bh"><span>Material de construção</span><span>-0,2%</span></div><div class="tr"><div class="fi" style="width:10%"></div></div></div>
+      </div></article>
+      <article class="panel"><div class="tag">alerta principal</div><div class="bn dg" style="margin-top:14px;max-width:8ch">veículos perderam o embalo</div><p style="margin-top:16px">O recuo de -2,9% ganha relevância porque veio depois de dois anos fortes. Isso sugere demanda já antecipada, juros pressionando conversão e menor disposição do consumidor para compromissos financeiros pesados.</p></article>
+    </div>
+  </section>
+
+  <section class="sec" id="altas">
+    <div class="sh"><div><div class="sid">camada 03</div><h2>Quem sustentou a alta</h2></div><div class="st">O crescimento de alguns segmentos evitou uma leitura pior do ano. Mas a qualidade dessa alta importa: parte parece mais estrutural, enquanto outra parte dependeu de fatores conjunturais que podem perder força rapidamente.</div></div>
+    <div class="gg">
+      <article class="gr"><div class="tag">farmacêuticos e perfumaria</div><div class="v ac">+4,5%</div><p>Motor mais sólido do período, com percepção de demanda mais consistente e recorrente.</p></article>
+      <article class="gr"><div class="tag">móveis e eletrodomésticos</div><div class="v ac">+4,5%</div><p>Dividiu a liderança entre os grupos destacados e sustentou parte da leitura positiva do varejo.</p></article>
+      <article class="gr"><div class="tag">informática e comunicação</div><div class="v ac">+4,1%</div><p>Avançou bem, mas com influência importante do contexto cambial e do preço dos importados.</p></article>
+      <article class="gr"><div class="tag">uso pessoal e doméstico</div><div class="v ac">+2,2%</div><p>Crescimento moderado, ajudando a preservar o desempenho do varejo restrito.</p></article>
+    </div>
+    <div class="note"><strong style="color:var(--text)">Nem toda alta é igual.</strong> Farma sugere maior consistência de base. Já tecnologia pede cautela, porque preço e câmbio podem ter inflado o desempenho mais do que uma tendência estrutural duradoura.</div>
+  </section>
+
+  <section class="sec" id="sinais">
+    <div class="sh"><div><div class="sid">camada 04</div><h2>O recado que dezembro deixou</h2></div><div class="st">É na leitura mensal que o mercado perde a máscara do acumulado. O fechamento de 2025 mostrou desaceleração clara e alterou a forma correta de projetar 2026, especialmente para negócios com maior exposição a financiamento e sazonalidade forte.</div></div>
+    <div class="tl">
+      <article class="tc"><div class="dt">dezembro 2025</div><div class="v dg">-0,4%</div><p>As vendas totais recuaram em relação a novembro, frustrando a expectativa de fim de ano mais aquecido.</p></article>
+      <article class="tc"><div class="dt">dezembro 2025</div><div class="v dg">-1,2%</div><p>No varejo ampliado, a queda foi mais forte e reforçou a perda de impulso dos segmentos mais sensíveis.</p></article>
+      <article class="tc"><div class="dt">janeiro 2026</div><div class="v ac">+0,4%</div><p>Houve reação na virada do ano, mas ela não apaga o sinal de enfraquecimento que dezembro já havia entregue.</p></article>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="statement">
+      <strong>o risco não é um ano ruim. o risco é interpretar errado um ano desigual.</strong>
+      <p>O dado agregado serve como pano de fundo. A decisão real nasce da composição: setor, mês, contexto de crédito, sensibilidade ao bolso do consumidor e qualidade da alta. Sem isso, a gestão corre o risco de planejar expansão em cima de uma estabilidade apenas aparente.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="estrategia">
+    <div class="sh"><div><div class="sid">camada 05</div><h2>As perguntas estratégicas</h2></div><div class="st">Uma boa leitura de mercado termina em decisão prática. Estas três perguntas funcionam como filtro imediato para rever mix, planejamento comercial, investimento e expectativa para 2026.</div></div>
+    <div class="qs">
+      <article class="q"><div class="tag">01</div><strong>Onde o seu negócio está neste mapa?</strong><p>Seu segmento se parece mais com os grupos que sustentaram tração ou com os que já deram sinais de perda de fôlego?</p></article>
+      <article class="q"><div class="tag">02</div><strong>A sua alta é estrutural ou conjuntural?</strong><p>Se o crescimento veio de câmbio, promoção, base fraca ou efeito temporário, o planejamento pede disciplina maior.</p></article>
+      <article class="q"><div class="tag">03</div><strong>O que dezembro antecipou para 2026?</strong><p>O fechamento do ano funcionou como um teste de demanda real e deve pesar nas próximas decisões de execução.</p></article>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="cbox">
+      <div><div class="tag">fechamento estratégico</div><h3>O total contextualiza. A composição decide.</h3><p>Use o número do ano como ambiente. A estratégia vem da leitura fina do que realmente cresceu, do que desacelerou e do que apenas pareceu saudável no agregado.</p></div>
+      <div class="pill">PMC · IBGE · 2025/2026</div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>
